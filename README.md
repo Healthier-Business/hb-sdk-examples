@@ -1,6 +1,6 @@
 # Healthier Business Hub SDK examples
 
-Five small, working examples of the [Healthier Business Hub SDK](https://www.npmjs.com/package/@healthier-business/hub-sdk) (`@healthier-business/hub-sdk`): an **online training course**, a **test**, an **occupational health (OH) form**, each shown inline in your own page, and **starting a candidate's access** (credits, payment link or renewal approval) before the course opens, plus a short script that shows how to check **API access approval** for the sensitive areas.
+Six small, working examples of the [Healthier Business Hub SDK](https://www.npmjs.com/package/@healthier-business/hub-sdk) (`@healthier-business/hub-sdk`): an **online training course**, a **test**, an **occupational health (OH) form**, each shown inline in your own page, and **starting a candidate's access** (credits, payment link or renewal approval) before the course opens, plus two short scripts: one shows how to check **API access approval** for the sensitive areas, the other how to read and write your own **candidate custom fields**.
 
 Each example is plain HTML and JavaScript in the browser, plus one tiny Node server (`node:http`, no framework, no dependencies except the SDK). The server holds your API key and creates the embed session. The browser only receives a short-lived, single-use launch token.
 
@@ -209,6 +209,14 @@ To see each refusal in the sandbox, send the header `X-HB-Simulate-Access` with 
 
 ```js
 await hb.occupationalHealth.requests.list({}, { headers: { 'X-HB-Simulate-Access': 'pending' } });
+```
+
+## Example 6: candidate custom fields (`custom-fields.mjs`)
+
+Your organisation can define its own candidate fields in the Hub. The script lists them (`GET /hub/custom-fields`), reads a candidate's `custom_fields`, changes two values and shows a refused one. Only the keys you send are checked and written, so a field the Hub marks as required can be left out. It changes data, so it only runs with a sandbox key; the sandbox has six sample fields.
+
+```bash
+HB_API_KEY=hbk_test_... HB_BASE_URL=https://dev.hbcompliance.co.uk/sandbox node custom-fields.mjs
 ```
 
 ## Mobile apps
